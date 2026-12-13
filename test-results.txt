@@ -1,0 +1,50 @@
+$ python --version
+Python 3.13.13
+[exit 0]
+
+$ python -m pytest --version
+pytest 9.1.1
+[exit 0]
+
+$ python -c 'import platform; print(platform.system(), platform.machine())'
+Darwin arm64
+[exit 0]
+
+$ python -B -m pytest -q -p no:cacheprovider
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 0.05s
+[exit 0]
+
+$ python -B -m pytest -q -p no:cacheprovider test_cleaners.py
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed in 0.03s
+[exit 0]
+
+$ python -B -m pytest -q -p no:cacheprovider test_cleaners.py::test_dates test_cleaners.py::test_bad_dates
+............................                                             [100%]
+28 passed in 0.02s
+[exit 0]
+
+$ python -B -m pytest -q -p no:cacheprovider test_cleaners.py::test_amount test_cleaners.py::test_range
+.....................                                                    [100%]
+21 passed in 0.02s
+[exit 0]
+
+$ grep -n 'float' cleaners.py
+[exit 1]
+
+$ python -B -m pytest -q -p no:cacheprovider test_cleaners.py::test_batch
+.                                                                        [100%]
+1 passed in 0.01s
+[exit 0]
+
+$ python -B -m pytest -q -p no:cacheprovider test_edges.py
+...............................                                          [100%]
+31 passed in 0.02s
+[exit 0]
+
+$ python -B -S smoke.py
+5/5 OK
+[exit 0]
